@@ -24,7 +24,8 @@ app.use(cors({
     origin: [
         "http://localhost:5173",
         "https://kens-portfolio-nine.vercel.app",
-        "https://auto-makeit.vercel.app"
+        "https://auto-makeit.vercel.app",
+        "https://automakeitsystems.com"
     ]
 }));
 
