@@ -454,8 +454,8 @@ const getMessage = async (messageId) => {
     }
 }
 
-const sendMessage = async ({ name, email, message }) => {
-    const savedMessage = await MessageModel.create({ name, email, message })
+const sendMessage = async ({ name, email, from, message }) => {
+    const savedMessage = await MessageModel.create({ name, email, from, message })
     return {
         message: "Message sent successfully",
         data: savedMessage,
