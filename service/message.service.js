@@ -540,8 +540,9 @@ const sendResponse = async ({ messageId, message }) => {
 
     const resend = new Resend(process.env.RESEND_SECRET_KEY);
     const { data, error } = await resend.emails.send({
-        from: process.env.REPLY_EMAIL,
+        from: `AutoMakeIt Systems <${process.env.REPLY_EMAIL}>`,
         to: messageRecord.email,
+        replyTo:process.env.REPLYTO_EMAIL,
         subject: `RE:${messageRecord.message.slice(0, 20)}...`,
         html: sanitizeHtml(message)
     });
