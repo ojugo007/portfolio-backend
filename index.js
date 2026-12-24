@@ -13,6 +13,7 @@ const cors = require("cors");
 
 
 const app = express()
+app.set("trust proxy", 1)
 DB.connectDB()
 
 // body parser
