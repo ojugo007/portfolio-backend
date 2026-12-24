@@ -537,13 +537,23 @@ const sendResponse = async ({ messageId, message }) => {
     if (messageRecord.replied) {
         return { message: "already replied", code: 409, success: false, data: null }
     }
+    const snippet = messageRecord.message
+        .replace(/\\n|[\r\n]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 40)
 
+    const subject = snippet
+        ? `Re: ${snippet}${messageRecord.message.trim().length > 40 ? "..." : ""}`
+        : "Re: your message to AutoMakeIt Systems"
+
+    // console.log(subject)
     const resend = new Resend(process.env.RESEND_SECRET_KEY);
     const { data, error } = await resend.emails.send({
         from: `AutoMakeIt Systems <${process.env.REPLY_EMAIL}>`,
         to: messageRecord.email,
-        replyTo:process.env.REPLYTO_EMAIL,
-        subject: `RE:${messageRecord.message.slice(0, 20)}...`,
+        replyTo: process.env.REPLYTO_EMAIL,
+        subject,
         html: sanitizeHtml(message)
     });
 
